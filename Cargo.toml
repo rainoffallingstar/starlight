@@ -1,0 +1,97 @@
+[package]
+name = "starlight-minimal"
+version = "3.0.0"
+edition = "2021"
+authors = ["Starlight CLI Contributors"]
+description = "A terminal-based LLM client - Minimal version"
+license = "MIT"
+
+[lib]
+name = "starlight_minimal"
+path = "src/lib.rs"
+
+[[bin]]
+name = "starlight"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+
+# Async runtime - minimal feature set
+tokio = { version = "1.40", features = ["rt-multi-thread", "io-util", "fs", "time", "sync", "macros", "process"] }
+
+# Async streams - only core features
+futures = { version = "0.3", default-features = false, features = ["std", "async-await"] }
+
+# Configuration
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = { version = "1.0", default-features = false, features = ["std"] }
+
+# HTTP client for OpenAI API - minimal features
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "http2"] }
+
+# Error handling
+anyhow = { version = "1.0", default-features = false }
+thiserror = "1.0"
+
+# UUID generation
+uuid = { version = "1.0", default-features = false, features = ["v4", "std"] }
+
+# SQLite database - minimal feature set
+sqlx = { version = "0.7", default-features = false, features = ["runtime-tokio-rustls", "sqlite", "uuid", "chrono", "migrate", "json"] }
+
+# LRU cache
+lru = "0.12"
+
+# Async traits
+async-trait = "0.1"
+
+# Date/time handling - minimal features
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+
+# PDF processing - only core features
+pdf = { version = "0.8", default-features = false }
+
+# Text processing
+regex = { version = "1.0", default-features = false, features = ["std", "unicode"] }
+unicode-segmentation = { version = "1.0", default-features = false }
+
+# Vector operations - only needed for embeddings
+ndarray = { version = "0.15", default-features = false, features = ["std"] }
+
+# Base64 encoding
+base64 = { version = "0.21", default-features = false, features = ["std"] }
+
+# Random number generation - only core features
+rand = { version = "0.8", default-features = false, features = ["std_rng", "std"] }
+
+# Image processing - minimal features
+image = { version = "0.24", default-features = false, features = ["png", "jpeg", "gif"] }
+
+# MIME type detection - minimal
+mime_guess = { version = "2.0", default-features = false }
+
+# HTTP types for async HTTP handling
+http = "1.0"
+
+# Terminal control - minimal features
+crossterm = { version = "0.27", default-features = false, features = ["event-stream"] }
+
+[profile.release]
+# Optimize for size (smaller binary)
+opt-level = "z"
+# Enable Link Time Optimization for smaller binary size
+lto = "fat"
+# Reduce code generation units for better optimization
+codegen-units = 1
+# Strip debug symbols for smaller binary
+strip = true
+# Use abort instead of unwinding to reduce binary size
+panic = "abort"
+
+[profile.release.package."*"]
+# Even more aggressive optimization for dependencies
+opt-level = "s"
+codegen-units = 1

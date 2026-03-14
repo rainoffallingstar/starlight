@@ -1,0 +1,18 @@
+Rust Programming Language Guide
+
+Rust is a systems programming language that runs blazingly fast, prevents segfaults, and guarantees thread safety.
+
+Key Features:
+1. Memory safety without garbage collection
+2. Concurrency without data races
+3. Zero-cost abstractions
+4. Pattern matching
+5. Type inference
+
+Getting Started:
+- Install Rust: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+- Create new project: cargo new my_project
+- Build project: cargo build
+- Run project: cargo run
+
+This guide helps developers get started with Rust programming.

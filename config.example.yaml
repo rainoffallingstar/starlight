@@ -1,0 +1,93 @@
+# Starlight CLI Rust 版本 - 配置文件示例
+# 这个文件展示了所有可用的配置选项
+
+# ========================================
+# LLM 供应商配置
+# ========================================
+
+# OpenAI 配置
+openai:
+  baseurl: https://api.openai.com/v1
+  api_key: ${OPENAI_API_KEY}  # 从环境变量读取
+  model: gpt-4o                # 默认模型
+  title_model: gpt-4o-mini     # 生成标题的专用模型
+  timeout: 120                 # 请求超时时间（秒）
+  max_retries: 3               # 最大重试次数
+  retry_backoff: 2             # 重试退避基数（秒）
+
+# DeepSeek 配置
+deepseek:
+  baseurl: https://api.deepseek.com/v1
+  api_key: ${DEEPSEEK_API_KEY}
+  model: deepseek-chat
+  title_model: deepseek-chat
+
+# Ollama 本地配置
+ollama:
+  baseurl: http://localhost:11434/v1
+  api_key: ollama-key          # Ollama 不需要真实 API 密钥
+  model: llama3:8b
+  title_model: llama3:8b
+
+# Magic 配置
+magic:
+  baseurl: https://api.magic.ai/v1
+  api_key: ${MAGIC_API_KEY}
+  model: magic-model
+  title_model: magic-model
+
+# Mock 模式配置（用于测试）
+mock:
+  baseurl: https://api.mock.ai/v1
+  api_key: mock-key
+  model: mock-model
+  title_model: mock-model
+
+# ========================================
+# RAG (检索增强生成) 配置
+# ========================================
+
+embedding:
+  url: https://api.siliconflow.cn/v1/embeddings
+  model: BAAI/bge-m3
+  api_key: ${EMBEDDING_API_KEY}
+
+# ========================================
+# AI 图像生成配置
+# ========================================
+
+imagegen:
+  base_url: https://api-inference.modelscope.cn/
+  model: Tongyi-MAI/Z-Image-Turbo
+  api_key: ${IMAGEGEN_API_KEY}
+  timeout: 300              # 生成超时时间（秒）
+  poll_interval: 5          # 轮询间隔（秒）
+
+# ========================================
+# 环境变量设置示例
+# ========================================
+
+# 在您的 ~/.bashrc 或 ~/.zshrc 中设置：
+# export OPENAI_API_KEY="sk-your-openai-api-key"
+# export DEEPSEEK_API_KEY="sk-your-deepseek-api-key"
+# export MAGIC_API_KEY="your-magic-api-key"
+# export EMBEDDING_API_KEY="sk-your-embedding-api-key"
+# export IMAGEGEN_API_KEY="your-imagegen-api-key"
+
+# ========================================
+# 使用说明
+# ========================================
+
+# 1. 将此文件复制为 config.yaml
+# 2. 设置相应的环境变量
+# 3. 运行: ./starlight --config-dir /path/to/config/dir
+# 4. 或者将配置放在 ~/.starlight/ 目录下
+
+# ========================================
+# 从 R 版本迁移
+# ========================================
+
+# 如果您从 R 版本迁移，只需要：
+# 1. 创建 config.yaml 文件（就是本文件）
+# 2. 环境变量保持不变
+# 3. 会话文件格式完全兼容，直接复制即可

@@ -52,10 +52,41 @@ rsconnect/
 .env
 
 # chat_log
+chat_logs/
 chat_logs/*.json
 
 # selfuse prompts
 prompts/*.txt
 
 # image_gen
+image_gen/
 image_gen/*.jpg
+image_gen/*.jpeg
+image_gen/*.png
+image_gen/*.gif
+
+# Rust / Cargo
+/target/
+**/*.rs.bk
+*.o
+*.rcgu.o
+
+# Test artifacts / local runs
+tests/reports/
+tests/backup_*/
+backup/
+
+# Local configuration (may contain secrets)
+test.yaml
+config.yaml
+
+# Local one-off dev files (root-only)
+/test_*.sh
+/test_*.txt
+/test_command_parsing.rs
+/CONFIG_VERIFICATION_REPORT.md
+/REFACTORING_*.md
+
+# Local agent settings / scratch directories
+.claude/
+starlight-rust-minimal/

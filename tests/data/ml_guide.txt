@@ -1,0 +1,17 @@
+Machine Learning Basics
+
+Machine learning is a subset of artificial intelligence that enables systems to learn from data.
+
+Common Algorithms:
+- Linear Regression
+- Decision Trees
+- Neural Networks
+- Random Forest
+
+Python Libraries:
+- TensorFlow
+- PyTorch
+- scikit-learn
+- NumPy
+
+This guide provides an introduction to ML concepts.

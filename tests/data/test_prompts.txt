@@ -1,0 +1,10 @@
+Test prompt 1: What is Rust?
+Test prompt 2: Explain RAG
+Test prompt 3: How does vector search work?
+Test prompt 4: Generate an image of a cat
+Test prompt 5: What is the capital of France?
+Test prompt 6: 2+2=?
+Test prompt 7: Hello world test
+Test prompt 8: Test error handling with invalid command
+Test prompt 9: Test PDF processing
+Test prompt 10: Test memory slots
